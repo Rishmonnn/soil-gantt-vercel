@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Soil and Compost Assessor: Planning and Design</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="top">
+  <input class="title" id="title" aria-label="Chart title" spellcheck="false">
+  <button class="tab on" data-v="gantt">Project Gantt</button>
+  <button class="tab" data-v="desc">Task Description</button>
+  <span class="sp"></span>
+  <span class="sv" id="sv" role="status"></span>
+  <button class="auth" id="auth">Edit</button>
+</div>
+<div class="bar">
+  <input class="search" id="q" placeholder="Search tasks…" aria-label="Search tasks">
+  <button class="pill gv" id="today">Today</button>
+  <span class="gv nav"><button class="nv" data-n="-1" title="Previous" aria-label="Previous period">‹</button><span id="nl"></span><button class="nv" data-n="1" title="Next" aria-label="Next period">›</button></span>
+  <button class="pill gv" data-r="week">Week</button>
+  <button class="pill gv" data-r="month">Month</button>
+  <button class="pill gv" data-r="all">Timeline</button>
+  <button class="pill ed" id="undo" title="Undo (Ctrl+Z)" aria-label="Undo">↶ Undo</button>
+  <button class="pill ed" id="redo" title="Redo (Ctrl+Y)" aria-label="Redo">↷ Redo</button>
+  <span class="sp"></span>
+  <select id="flt" aria-label="Filter by status"><option value="all">Filter: All</option><option value="TODO">To do</option><option value="INPROGRESS">In progress</option><option value="COMPLETE">Complete</option></select>
+  <select id="srt" aria-label="Sort tasks"><option value="manual">Sort by: Manual</option><option value="start">Start date</option><option value="name">Name</option></select>
+  <button class="pill ed" id="imp" title="Load a data.json file">Import</button>
+  <button class="pill ed" id="exp" title="Download data.json to publish your changes">Export</button>
+  <input type="file" id="impf" accept="application/json,.json" hidden>
+  <button class="primary ed" data-a="add">+ Add task</button>
+</div>
+<div class="sc" id="sc"><div class="in" id="in"></div></div>
+<div class="sc dv" id="dv" hidden></div>
+<div id="toast" hidden></div>
+<dialog id="dlg" aria-labelledby="dt">
+  <form id="lf" autocomplete="off">
+    <h2 id="dt">Owner sign-in</h2>
+    <p>Enter the password to edit this chart.</p>
+    <label for="pw">Password</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <div class="er" id="er" role="alert"></div>
+    <div class="dlg-b"><button type="button" id="cx">Cancel</button><button class="primary">Sign in</button></div>
+  </form>
+</dialog>
+<script src="app.js" defer></script>
+</body>
+</html>
