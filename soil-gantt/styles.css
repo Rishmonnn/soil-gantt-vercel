@@ -1214,4 +1214,10 @@ dialog input {
   body.editor.mg .nm {
     font-size: 16px;
   }
+  body:not(.editor) .nm,
+  body:not(.editor) .dx,
+  body:not(.editor) .title {
+    cursor: default;
+    caret-color: transparent;
+  }
 }

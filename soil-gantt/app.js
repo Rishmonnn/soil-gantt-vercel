@@ -965,6 +965,20 @@ mvEl.addEventListener("change", (e) => {
   renderMobile();
 });
 
+/* ---------- viewers can never type into the chart ---------- */
+document.addEventListener("beforeinput", (e) => {
+  if (
+    !editor &&
+    e.target.matches("input,textarea") &&
+    !e.target.matches("#pw,#q,#mq")
+  )
+    e.preventDefault();
+});
+document.addEventListener("focusin", (e) => {
+  if (!editor && e.target.matches("input[readonly],textarea[readonly]"))
+    e.target.blur();
+});
+
 /* ---------- access mode and sign-in ---------- */
 function applyMode() {
   document.body.classList.toggle("editor", editor);
@@ -1055,6 +1069,7 @@ $("lf").addEventListener("submit", async (e) => {
 });
 /* ---------- publish: export / import data.json ---------- */
 $("exp").onclick = () => {
+  if (!editor) return;
   const blob = new Blob(
     [JSON.stringify({ title: S.title, next: S.next, tasks: S.tasks }, null, 2)],
     { type: "application/json" },
@@ -1070,7 +1085,7 @@ $("imp").onclick = () => $("impf").click();
 $("impf").addEventListener("change", async (e) => {
   const f = e.target.files[0];
   e.target.value = "";
-  if (!f) return;
+  if (!f || !editor) return;
   try {
     const d = JSON.parse(await f.text());
     if (!d || !Array.isArray(d.tasks)) throw 0;
